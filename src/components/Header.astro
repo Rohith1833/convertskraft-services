@@ -78,6 +78,14 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     border-bottom: 1px solid var(--border-hairline);
   }
 
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .site-header {
+      background-color: var(--glass-surface);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+  }
+
   .header-inner {
     height: 100%;
     display: flex;

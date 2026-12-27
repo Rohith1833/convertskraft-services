@@ -40,10 +40,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
   <nav class="container mobile-menu-nav" aria-label="Mobile navigation">
     <ul class="mobile-nav-list">
-      {portfolioNav.map((item, idx) => (
+      {portfolioNav.map((item) => (
         <li class="mobile-nav-item">
           <a href={item.href} class="mobile-nav-link" data-menu-link>
-            <span class="mono mobile-nav-index">0{idx + 2}</span>
             <span>{item.label}</span>
           </a>
         </li>
@@ -55,7 +54,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           aria-current={currentPath === '/' ? 'page' : undefined}
           data-menu-link
         >
-          <span class="mono mobile-nav-index">0{portfolioNav.length + 2}</span>
           <span>Services</span>
         </a>
       </li>
@@ -68,7 +66,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
             rel="noopener noreferrer"
             data-menu-link
           >
-            <span class="mono mobile-nav-index">0{portfolioNav.length + 3}</span>
             <span>Plans &#8599;</span>
           </a>
         </li>
@@ -79,7 +76,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       <a href={portfolioContactUrl} class="btn btn-primary mobile-menu-cta" data-menu-link>
         Request Free Audit
       </a>
-      <p class="mono mobile-menu-meta">{site.location} · {site.instagramHandle}</p>
+      <p class="mono mobile-menu-meta">{site.location} / {site.instagramHandle}</p>
     </div>
   </nav>
 </div>

@@ -13,6 +13,8 @@
   --ink-secondary: rgba(249, 236, 204, 0.72);
   --ink-muted: rgba(249, 236, 204, 0.52);
   --border-hairline: rgba(249, 236, 204, 0.14);
+  --glass-surface: rgba(32, 9, 14, 0.84);
+  --glass-accent: rgba(71, 11, 17, 0.78);
 
   /* Typography */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -41,6 +43,7 @@
   --container-max: 1280px;
   --gutter: var(--space-5);
   --header-height: 72px;
+  --timeline-height: 44px;
   --section-pad-y: var(--space-8);
   --radius: 2px;
 
