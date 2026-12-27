@@ -5,6 +5,17 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="site-header">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <filter id="ck-cream" color-interpolation-filters="sRGB">
+      <feColorMatrix
+        type="matrix"
+        values="0 0 0 0 0.97647
+                0 0 0 0 0.92549
+                0 0 0 0 0.80000
+                0 0 0 1 0"
+      />
+    </filter>
+  </svg>
   <div class="container header-inner">
     <a href={portfolioUrl} class="wordmark" aria-label="ConvertsKraft portfolio">
       <img
@@ -92,6 +103,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     align-items: center;
     justify-content: space-between;
     gap: var(--space-5);
+  }
+
+  .header-logo {
+    filter: url(#ck-cream);
   }
 
   .desktop-nav {
