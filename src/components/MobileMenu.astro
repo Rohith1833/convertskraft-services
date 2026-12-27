@@ -1,0 +1,191 @@
+---
+import { site, portfolioUrl, portfolioNav, portfolioContactUrl } from '../lib/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<div
+  id="mobile-menu"
+  class="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation menu"
+  hidden
+>
+  <div class="container mobile-menu-header">
+    <a href={portfolioUrl} class="wordmark" data-menu-link aria-label="ConvertsKraft portfolio">
+      <img
+        src="/assets/brand/new_logo_svg.svg"
+        alt="ConvertsKraft"
+        width="108"
+        height="108"
+        class="mobile-menu-logo"
+        decoding="async"
+      />
+    </a>
+
+    <button
+      type="button"
+      class="menu-close"
+      aria-label="Close navigation menu"
+      data-menu-close
+    >
+      <span>Close</span>
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+        <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" stroke-width="1.75" />
+        <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" stroke-width="1.75" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="container mobile-menu-nav" aria-label="Mobile navigation">
+    <ul class="mobile-nav-list">
+      {portfolioNav.map((item, idx) => (
+        <li class="mobile-nav-item">
+          <a href={item.href} class="mobile-nav-link" data-menu-link>
+            <span class="mono mobile-nav-index">0{idx + 2}</span>
+            <span>{item.label}</span>
+          </a>
+        </li>
+      ))}
+      <li class="mobile-nav-item">
+        <a
+          href="/"
+          class="mobile-nav-link"
+          aria-current={currentPath === '/' ? 'page' : undefined}
+          data-menu-link
+        >
+          <span class="mono mobile-nav-index">0{portfolioNav.length + 2}</span>
+          <span>Services</span>
+        </a>
+      </li>
+      {site.plansLive && (
+        <li class="mobile-nav-item">
+          <a
+            href={site.plansUrl}
+            class="mobile-nav-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-menu-link
+          >
+            <span class="mono mobile-nav-index">0{portfolioNav.length + 3}</span>
+            <span>Plans &#8599;</span>
+          </a>
+        </li>
+      )}
+    </ul>
+
+    <div class="mobile-menu-footer">
+      <a href={portfolioContactUrl} class="btn btn-primary mobile-menu-cta" data-menu-link>
+        Request Free Audit
+      </a>
+      <p class="mono mobile-menu-meta">{site.location} · {site.instagramHandle}</p>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-base);
+    overscroll-behavior: contain;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--dur-base) var(--ease-standard),
+      transform var(--dur-base) var(--ease-standard);
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu.is-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-menu-header {
+    min-height: var(--header-height);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .menu-close {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius);
+  }
+
+  .mobile-menu-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: var(--space-6) var(--space-7);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-nav-item {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink-primary);
+  }
+
+  .mobile-nav-link.is-disabled {
+    color: var(--ink-muted);
+    cursor: not-allowed;
+  }
+
+  .mobile-nav-index {
+    color: var(--ink-muted);
+    min-width: 24px;
+  }
+
+  .mobile-menu-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+  }
+
+  .mobile-menu-cta {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .mobile-menu-meta {
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+</style>

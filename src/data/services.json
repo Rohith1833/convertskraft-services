@@ -1,0 +1,112 @@
+{
+  "pageTitle": "Services — ConvertsKraft",
+  "pageDescription": "Starting prices and monthly packages for ConvertsKraft creative services, AI video ads, thumbnails, websites, SEO, and AI builds.",
+  "creative": {
+    "index": "01",
+    "title": "Creative services",
+    "pricePrefix": "Starting from",
+    "items": [
+      {
+        "id": "reel-edit",
+        "name": "Reel edit, up to 60s (client's footage)",
+        "price": "₹1,300"
+      },
+      {
+        "id": "ai-youtube-video",
+        "name": "AI YouTube video, up to 10 min",
+        "price": "₹3,500"
+      },
+      {
+        "id": "thumbnail-poster",
+        "name": "Thumbnail or poster",
+        "price": "₹400"
+      },
+      {
+        "id": "ai-video-ad",
+        "name": "AI video ad, up to 30s",
+        "price": "₹4,000"
+      },
+      {
+        "id": "website",
+        "name": "Website",
+        "price": "₹3,000 per page"
+      },
+      {
+        "id": "seo-audit",
+        "name": "SEO audit and basic fixes",
+        "price": "₹5,000"
+      }
+    ]
+  },
+  "aiFullStack": {
+    "index": "02",
+    "title": "AI and full stack",
+    "subtitle": "Build fee + monthly maintenance",
+    "pricePrefix": "Starting from",
+    "items": [
+      {
+        "id": "faq-chatbot",
+        "name": "FAQ chatbot with WhatsApp handoff",
+        "buildFee": "₹10,000",
+        "monthlyFee": "₹2,000/month"
+      },
+      {
+        "id": "website-with-chatbot",
+        "name": "Website with chatbot",
+        "buildFee": "₹20,000",
+        "monthlyFee": "₹3,000/month"
+      },
+      {
+        "id": "custom-ai",
+        "name": "Custom AI",
+        "buildFee": "from ₹35,000",
+        "monthlyFee": "monthly quoted after scoping"
+      }
+    ]
+  },
+  "packages": {
+    "index": "03",
+    "title": "Monthly packages",
+    "pricePrefix": "Starting from",
+    "items": [
+      {
+        "id": "starter",
+        "name": "Starter",
+        "price": "₹11,000/month",
+        "highlighted": false,
+        "deliverables": [
+          "8 reels",
+          "8 thumbnails"
+        ]
+      },
+      {
+        "id": "growth",
+        "name": "Growth",
+        "price": "₹19,000/month",
+        "highlighted": true,
+        "deliverables": [
+          "12 reels",
+          "12 thumbnails",
+          "4 static ads"
+        ]
+      },
+      {
+        "id": "scale",
+        "name": "Scale",
+        "price": "₹38,000/month",
+        "highlighted": false,
+        "deliverables": [
+          "20 reels",
+          "20 thumbnails",
+          "8 static ads",
+          "2 AI video ads"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "One-off projects: 50% upfront. Monthly packages: 100% upfront.",
+    "2 rounds of revisions included.",
+    "AI API usage and extra AI tool credits are charged separately."
+  ]
+}

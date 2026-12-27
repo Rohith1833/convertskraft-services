@@ -1,0 +1,65 @@
+/*
+ * ConvertsKraft Design Tokens (CK-PRD-001 §3.1 + WCAG AA adjustment)
+ * Strict 4-color palette. No other colors anywhere.
+ * --ink-muted uses 0.52 alpha (same #F9ECCC base) to pass WCAG AA (5.00:1 on #0B080C, 4.95:1 on #20090E).
+ * Never use --ink-muted on --accent-primary backgrounds; use --ink-secondary or --ink-primary there.
+ */
+:root {
+  /* Color palette */
+  --bg-base: #0B080C;
+  --bg-surface: #20090E;
+  --accent-primary: #470B11;
+  --ink-primary: #F9ECCC;
+  --ink-secondary: rgba(249, 236, 204, 0.72);
+  --ink-muted: rgba(249, 236, 204, 0.52);
+  --border-hairline: rgba(249, 236, 204, 0.14);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;   /* 12px - tags, indices */
+  --text-sm: 0.8125rem; /* 13px - mono labels */
+  --text-base: 1rem;    /* 16px - body mobile */
+  --text-md: 1.0625rem; /* 17px - body desktop */
+  --text-lg: 1.125rem;  /* 18px - lead copy */
+
+  /* Spacing scale (4, 8, 12, 16, 24, 32, 48, 64, 96px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Layout & spacing */
+  --container-max: 1280px;
+  --gutter: var(--space-5);
+  --header-height: 72px;
+  --section-pad-y: var(--space-8);
+  --radius: 2px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 200ms;
+  --dur-base: 260ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--space-6);
+    --section-pad-y: var(--space-9);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: var(--space-7);
+    --section-pad-y: var(--space-9);
+  }
+}

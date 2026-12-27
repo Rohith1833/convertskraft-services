@@ -1,0 +1,166 @@
+---
+import { site, portfolioUrl, displayHost, getLinkedinUrl, linkedinIsPlaceholder } from '../lib/site';
+
+const linkedinUrl = getLinkedinUrl();
+const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
+---
+
+<footer class="site-footer">
+  <div class="container footer-shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href={portfolioUrl} class="wordmark footer-wordmark" aria-label="ConvertsKraft portfolio">
+          <img
+            src="/assets/brand/new_logo_svg.svg"
+            alt="ConvertsKraft"
+            width="160"
+            height="160"
+            class="footer-full-logo"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <p class="footer-tagline">{site.location}</p>
+      </div>
+
+      <ul class="footer-links" aria-label="Footer links">
+        <li>
+          <a href={`${portfolioUrl}/`} class="footer-link">Portfolio</a>
+        </li>
+        <li>
+          <a href="/" class="footer-link">Services</a>
+        </li>
+        <li>
+          <a
+            href={site.instagramUrl}
+            class="footer-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Instagram</span>
+            <span class="mono footer-handle">{site.instagramHandle}</span>
+          </a>
+        </li>
+        {showLinkedin && (
+          <li>
+            <a
+              href={linkedinUrl!}
+              class="footer-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+          </li>
+        )}
+        {site.plansLive && (
+          <li>
+            <a
+              href={site.plansUrl}
+              class="footer-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Plans &#8599;
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+
+    <div class="footer-bottom mono">
+      <p>&copy; {site.copyrightYear} {site.brand}</p>
+      {displayHost && <p>{displayHost}</p>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-base);
+    border-top: 1px solid var(--border-hairline);
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .footer-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .footer-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 768px) {
+    .footer-top {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .footer-wordmark {
+    min-height: 44px;
+    align-self: flex-start;
+  }
+
+  .footer-tagline {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  @media (min-width: 768px) {
+    .footer-links {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-5);
+    }
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
+
+  .footer-link:hover {
+    color: var(--ink-primary);
+  }
+
+  .footer-handle {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-hairline);
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+</style>

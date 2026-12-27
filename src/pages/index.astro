@@ -1,0 +1,531 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services, getServiceEnquiryCta } from '../lib/services';
+---
+
+<BaseLayout title={services.pageTitle} description={services.pageDescription}>
+  <section class="section services-hero" aria-labelledby="services-page-title">
+    <div class="container services-hero-inner">
+      <p class="section-index">01 // Services</p>
+      <div class="services-hero-grid">
+        <h1 id="services-page-title" class="services-page-title">Services &amp; starting prices</h1>
+        <p class="services-page-lead">
+          All prices in INR, shown as starting from.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-section" aria-labelledby="creative-services-title">
+    <div class="container">
+      <div class="services-section-header">
+        <div class="services-heading-group">
+          <p class="section-index">{services.creative.index} // {services.creative.title}</p>
+          <h2 id="creative-services-title" class="section-title">{services.creative.title}</h2>
+        </div>
+        <p class="services-legend mono">{services.creative.pricePrefix} · INR</p>
+      </div>
+
+      <ul class="service-list">
+        {services.creative.items.map((item, idx) => {
+          const cta = getServiceEnquiryCta(item.name);
+          const padded = String(idx + 1).padStart(2, '0');
+          return (
+            <li class="service-row">
+              <span class="service-index mono">{padded}</span>
+              <div class="service-main">
+                <h3 class="service-name">{item.name}</h3>
+              </div>
+              <div class="service-price-col">
+                <span class="service-prefix mono">{services.creative.pricePrefix}</span>
+                <p class="service-price">{item.price}</p>
+              </div>
+              <div class="service-action">
+                <a
+                  href={cta.href}
+                  class="btn btn-secondary service-btn"
+                  target={cta.external ? '_blank' : undefined}
+                  rel={cta.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${cta.label} — ${item.name}`}
+                >
+                  <span>{cta.label}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section services-section" aria-labelledby="ai-fullstack-title">
+    <div class="container">
+      <div class="services-section-header">
+        <div class="services-heading-group">
+          <p class="section-index">{services.aiFullStack.index} // {services.aiFullStack.title}</p>
+          <h2 id="ai-fullstack-title" class="section-title">{services.aiFullStack.title}</h2>
+        </div>
+        <p class="services-legend mono">{services.aiFullStack.subtitle}</p>
+      </div>
+
+      <ul class="service-list">
+        {services.aiFullStack.items.map((item, idx) => {
+          const cta = getServiceEnquiryCta(item.name);
+          const padded = String(idx + 1).padStart(2, '0');
+          return (
+            <li class="service-row service-row-fullstack">
+              <span class="service-index mono">{padded}</span>
+              <div class="service-main">
+                <h3 class="service-name">{item.name}</h3>
+              </div>
+              <div class="service-price-col">
+                <span class="service-prefix mono">{services.aiFullStack.pricePrefix}</span>
+                <p class="service-price">{item.buildFee}</p>
+                <p class="service-subprice">+ {item.monthlyFee}</p>
+              </div>
+              <div class="service-action">
+                <a
+                  href={cta.href}
+                  class="btn btn-secondary service-btn"
+                  target={cta.external ? '_blank' : undefined}
+                  rel={cta.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${cta.label} — ${item.name}`}
+                >
+                  <span>{cta.label}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section services-section packages-section" aria-labelledby="monthly-packages-title">
+    <div class="container">
+      <div class="services-section-header">
+        <div class="services-heading-group">
+          <p class="section-index">{services.packages.index} // {services.packages.title}</p>
+          <h2 id="monthly-packages-title" class="section-title">{services.packages.title}</h2>
+        </div>
+        <p class="services-legend mono">{services.packages.pricePrefix} · INR</p>
+      </div>
+
+      <div class="packages-grid">
+        {services.packages.items.map((pkg, idx) => {
+          const cta = getServiceEnquiryCta(`${pkg.name} monthly package`);
+          const padded = String(idx + 1).padStart(2, '0');
+          return (
+            <article class={`package-card ${pkg.highlighted ? 'is-highlighted' : ''}`}>
+              <div class="package-top">
+                <div class="package-meta-row">
+                  <span class="package-index mono">{padded}</span>
+                  {pkg.highlighted && (
+                    <span class="tag-badge package-badge">Growth Plan</span>
+                  )}
+                </div>
+                <h3 class="package-name">{pkg.name}</h3>
+                <div class="package-price-block">
+                  <span class="package-prefix mono">{services.packages.pricePrefix}</span>
+                  <p class="package-price">{pkg.price}</p>
+                </div>
+              </div>
+
+              <ul class="package-deliverables">
+                {pkg.deliverables.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+
+              <div class="package-footer">
+                <a
+                  href={cta.href}
+                  class={`btn ${pkg.highlighted ? 'btn-primary' : 'btn-secondary'} package-btn`}
+                  target={cta.external ? '_blank' : undefined}
+                  rel={cta.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${cta.label} — ${pkg.name} monthly package`}
+                >
+                  <span>{cta.label}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <aside class="services-notes" aria-labelledby="services-notes-title">
+        <p id="services-notes-title" class="mono notes-label">Notes</p>
+        <ul class="notes-list">
+          {services.notes.map((note) => (
+            <li>{note}</li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .services-hero {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+
+  .services-hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .services-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: end;
+  }
+
+  @media (min-width: 1024px) {
+    .services-hero-grid {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: var(--space-6);
+    }
+  }
+
+  .services-page-title {
+    text-wrap: balance;
+  }
+
+  .services-page-lead {
+    color: var(--ink-secondary);
+    font-size: var(--text-md);
+  }
+
+  .services-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .services-section-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-6);
+      margin-bottom: var(--space-7);
+    }
+  }
+
+  .services-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .services-legend {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.09em;
+  }
+
+  /* Service rows (Creative + AI & Full Stack) */
+  .service-list {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: var(--space-3) var(--space-4);
+    align-items: center;
+    padding: var(--space-5) var(--space-3);
+    border-bottom: 1px solid var(--border-hairline);
+    transition: background-color var(--dur-fast) var(--ease-standard);
+  }
+
+  .service-row:hover {
+    background-color: var(--bg-surface);
+  }
+
+  .service-index {
+    color: var(--ink-muted);
+    grid-column: 1;
+    align-self: baseline;
+  }
+
+  .service-main {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .service-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.1875rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+    color: var(--ink-primary);
+  }
+
+  .service-price-col {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .service-prefix {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+  }
+
+  .service-price {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .service-subprice {
+    color: var(--ink-secondary);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .service-action {
+    grid-column: 2;
+    padding-top: var(--space-1);
+  }
+
+  .service-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 768px) {
+    .service-row {
+      grid-template-columns: 56px minmax(220px, 1.4fr) minmax(180px, 0.9fr) auto;
+      gap: var(--space-5);
+      padding: var(--space-5) var(--space-4);
+    }
+
+    .service-index {
+      grid-column: 1;
+      align-self: center;
+    }
+
+    .service-main {
+      grid-column: 2;
+    }
+
+    .service-price-col {
+      grid-column: 3;
+    }
+
+    .service-action {
+      grid-column: 4;
+      padding-top: 0;
+    }
+
+    .service-btn {
+      width: auto;
+      min-width: 132px;
+      justify-content: center;
+    }
+  }
+
+  /* Monthly packages */
+  .packages-section {
+    border-bottom: 0;
+    padding-bottom: var(--space-9);
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: stretch;
+  }
+
+  @media (min-width: 768px) {
+    .packages-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+
+  .package-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-5);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius);
+  }
+
+  .package-card.is-highlighted {
+    background-color: var(--accent-primary);
+    border-color: var(--ink-primary);
+  }
+
+  .package-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .package-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 24px;
+  }
+
+  .package-index {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+  }
+
+  /* Never use --ink-muted on --accent-primary backgrounds */
+  .package-card.is-highlighted .package-index,
+  .package-card.is-highlighted .package-prefix {
+    color: var(--ink-secondary);
+  }
+
+  .package-badge {
+    background-color: var(--bg-base);
+    color: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
+
+  .package-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink-primary);
+  }
+
+  .package-price-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .package-prefix {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+  }
+
+  .package-price {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .package-deliverables {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .package-deliverables li {
+    position: relative;
+    padding-left: var(--space-4);
+    color: var(--ink-secondary);
+    font-size: var(--text-base);
+    line-height: 1.5;
+  }
+
+  .package-card.is-highlighted .package-deliverables li {
+    color: var(--ink-primary);
+  }
+
+  .package-deliverables li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 1px;
+    background-color: var(--ink-primary);
+  }
+
+  .package-footer {
+    padding-top: var(--space-2);
+  }
+
+  .package-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .package-card.is-highlighted .package-btn:hover {
+    background-color: var(--bg-base);
+    color: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
+
+  /* Notes */
+  .services-notes {
+    margin-top: var(--space-7);
+    padding: var(--space-5);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .services-notes {
+      padding: var(--space-6);
+    }
+  }
+
+  .notes-label {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+  }
+
+  .notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .notes-list li {
+    position: relative;
+    padding-left: var(--space-4);
+    color: var(--ink-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .notes-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 1px;
+    background-color: var(--ink-muted);
+  }
+</style>

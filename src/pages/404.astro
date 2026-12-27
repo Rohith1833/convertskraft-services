@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout title={`404 — ${site.brand}`}>
+  <section class="section not-found" aria-labelledby="not-found-title">
+    <div class="container not-found-inner">
+      <p class="section-index">404</p>
+      <h1 id="not-found-title" class="not-found-title">TODO: 404 heading</h1>
+      <p class="not-found-copy">TODO: 404 description</p>
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-primary">{site.brand}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-9);
+    border-bottom: 0;
+  }
+
+  .not-found-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .not-found-title {
+    max-width: 18ch;
+  }
+
+  .not-found-copy {
+    color: var(--ink-secondary);
+  }
+
+  .not-found-actions {
+    padding-top: var(--space-2);
+  }
+</style>
